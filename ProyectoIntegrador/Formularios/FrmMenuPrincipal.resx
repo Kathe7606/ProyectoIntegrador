@@ -121,7 +121,7 @@
   <data name="picAlmacen.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAkwAAAGGCAIAAAAGnUnbAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAA/7JJREFUeF60/QV022eaBnx7phAwY+zEiZmZbVmyLMm2ZMvMzMzMzMyWxcyWGeMw
+        vwAADr8BOAVTJAAA/7JJREFUeF60/QV022eaBnx7phAwY+zEiZmZbVmyLMm2ZMvMzMzMzMyWxcyWGeMw
         MzM3SdtpO7gDS+/u5r1ldTzdmZ19d/d8X851nj56RE6PpZ+uPyhKNA/nWQfrUePj/Xo6I9q6Uzr60xr6
         48raE6oGIypHeg/rth3Sqj+oWXlQvfSQWukhleIvvyw++EW+inK2plqqrnaCrl6Mrn6UjkHQAXUI8bBG
         sLJawJeHgtVVS1ychhKjxJ21ZxjjV0T0VcqYaGZ4iUVeFrJ4TOrJzbWTO1unTp06e/bsxfMXrl6+cuvG
@@ -10456,7 +10456,7 @@
   <data name="picAdopcion.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAA/7JJREFUeF7s/Wd7I0mSdgnPH993d2emp7tLptZaC5JJrbXWhNZaERSpqrrn2Y+v
+        vwAADr8BOAVTJAAA/7JJREFUeF7s/Wd7I0mSdgnPH993d2emp7tLptZaC5JJrbXWhNZaERSpqrrn2Y+v
         eRhgMFjAQ0GQzEJdp/IiPMw9PIBg5rkDIf4jsDHR51IR3JwERKMFunps1y1tn06NrBunU+Nb418fJ3Tt
         HF7jFhzBZ4l/fawlgQ1YdQ3eHlxzR2B1tCWiDBDtVGmNf2WkJdZLPUPrBWiqQGh9vAb8XH8Jb11wcyKw
         pQhuTRHh7Wkisj2HRHfmkdjuAhDfWyQS+0sNDpeB5NEKkfKtAmn/BpCskwpsmkkHt4hMaBvIhneAXGSX
@@ -30828,7 +30828,7 @@
   <data name="picDonaciones.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAA5kAAASACAIAAAD6Sh6sAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAA/7JJREFUeF7s3fWX5Faa7vv+1+6958z0TM9Mk5mh2+yqMruYKYuZmZmZmZnZ5Soz
+        vwAADr8BOAVTJAAA/7JJREFUeF7s3fWX5Faa7vv+1+6958z0TM9Mk5mh2+yqMruYKYuZmZmZmZnZ5Soz
         201uOOe+ez/So1fv3lIoIiOzsty91nfFilBKCmX6l493bW397P/+9fN4P34W6W+f/t+/fPx///KR9H/+
         fDfpT3ekf/zxQ98Hpv/zww30j++v/5+kq//47gr7+7eX0f/59qL096/PS//46tzfvzyb9NVp6W9fnvrr
         Fyf/9vlx6a+fHfvx06PoL58ekv78yUHpTx8fkP58d5/0pzt7XXd3//HOLukPH+78w4fbf7i97Q8fuH64

@@ -121,6 +121,7 @@
             btnDonaciones.TabIndex = 7;
             btnDonaciones.Text = "Solicitudes de donaciones";
             btnDonaciones.UseVisualStyleBackColor = true;
+            btnDonaciones.Click += btnDonaciones_Click;
             // 
             // FrmMenuPrincipal
             // 

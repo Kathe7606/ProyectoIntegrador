@@ -23,12 +23,21 @@ namespace ProyectoIntegrador.Formularios
 
         private void btnAdopcion_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("bienvenido al modulo de adopcion");
+            CentroDeAdopcion.FormCentroAdopciones formulario =
+                new CentroDeAdopcion.FormCentroAdopciones();
+
+            formulario.Show();
+            this.Hide();
         }
 
         private void btnAlmacen_Click(object sender, EventArgs e)
         {
             MessageBox.Show("bienvenido al modulo de almacen");
+        }
+
+        private void btnDonaciones_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

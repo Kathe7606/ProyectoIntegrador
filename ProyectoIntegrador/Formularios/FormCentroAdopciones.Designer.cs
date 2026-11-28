@@ -145,6 +145,7 @@
             buttonAdoptar1.TabIndex = 2;
             buttonAdoptar1.Text = "Solicitar adopción";
             buttonAdoptar1.UseVisualStyleBackColor = false;
+            buttonAdoptar1.Click += buttonAdoptar1_Click;
             // 
             // labellblDatosGato1
             // 
@@ -159,6 +160,7 @@
             // picgato1
             // 
             picgato1.BackColor = Color.White;
+            picgato1.Image = Properties.Resources.gatito_1;
             picgato1.Location = new Point(19, 15);
             picgato1.Name = "picgato1";
             picgato1.Size = new Size(220, 165);
@@ -211,6 +213,7 @@
             // pictureBox1
             // 
             pictureBox1.BackColor = Color.White;
+            pictureBox1.Image = Properties.Resources.gatito_2;
             pictureBox1.Location = new Point(19, 15);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(220, 165);
@@ -263,6 +266,7 @@
             // pictureBox2
             // 
             pictureBox2.BackColor = Color.White;
+            pictureBox2.Image = Properties.Resources.gatito_3;
             pictureBox2.Location = new Point(19, 15);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(220, 165);
@@ -301,6 +305,7 @@
             button3.TabIndex = 2;
             button3.Text = "Solicitar adopción";
             button3.UseVisualStyleBackColor = false;
+            button3.Click += button3_Click;
             // 
             // label4
             // 
@@ -315,6 +320,7 @@
             // pictureBox3
             // 
             pictureBox3.BackColor = Color.White;
+            pictureBox3.Image = Properties.Resources.gatito_4;
             pictureBox3.Location = new Point(19, 15);
             pictureBox3.Name = "pictureBox3";
             pictureBox3.Size = new Size(220, 165);

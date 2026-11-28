@@ -1,6 +1,6 @@
 ﻿
-
 using System;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace ProyectoIntegrador.CentroDeAdopcion
@@ -18,6 +18,28 @@ namespace ProyectoIntegrador.CentroDeAdopcion
         }
 
         private void buttonVolverInicio1_Click(object sender, EventArgs e)
+        {
+            ProyectoIntegrador.Formularios.FrmMenuPrincipal menu =
+                Application.OpenForms
+                .OfType<ProyectoIntegrador.Formularios.FrmMenuPrincipal>()
+                .FirstOrDefault();
+
+            if (menu != null)
+            {
+                menu.Show();
+                this.Close();
+            }
+        }
+
+        private void buttonAdoptar1_Click(object sender, EventArgs e)
+        {
+            ProyectoIntegrador.Formularios.FrmSolicitudAdopcion formulario =
+                new ProyectoIntegrador.Formularios.FrmSolicitudAdopcion();
+
+            formulario.ShowDialog();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
         {
 
         }
