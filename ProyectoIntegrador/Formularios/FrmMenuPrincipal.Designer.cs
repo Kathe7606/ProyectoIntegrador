@@ -119,8 +119,9 @@
             btnDonaciones.Name = "btnDonaciones";
             btnDonaciones.Size = new Size(180, 28);
             btnDonaciones.TabIndex = 7;
-            btnDonaciones.Text = "Solicitudes de donaciones";
+            btnDonaciones.Text = "Gestión de Solicitudes";
             btnDonaciones.UseVisualStyleBackColor = true;
+            btnDonaciones.Click += btnDonaciones_Click;
             // 
             // FrmMenuPrincipal
             // 

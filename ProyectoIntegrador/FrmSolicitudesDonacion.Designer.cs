@@ -61,6 +61,23 @@
             cmbTipoSolicitud = new ComboBox();
             btnVolverMenu = new Button();
             lblNuevaSolicitud = new Label();
+            pnlGestionDonaciones = new Panel();
+            dgvDonaciones = new DataGridView();
+            btnActualizarDonaciones = new Button();
+            btnVolverDonaciones = new Button();
+            btnLimpiarDonacion = new Button();
+            btnGuardarDonacion = new Button();
+            txtDescripcionDonacion = new TextBox();
+            lblDescripcionDonacion = new Label();
+            dtpFechaDonacion = new DateTimePicker();
+            lblFechaDonacion = new Label();
+            nudMontoDonacion = new NumericUpDown();
+            lblMontoDonacion = new Label();
+            cmbTipoDonacion = new ComboBox();
+            cmbDonante = new ComboBox();
+            lblTipoDonacion = new Label();
+            lblDonante = new Label();
+            lblTituloDonaciones = new Label();
             pnlHistorialSolicitudes = new Panel();
             btnVolverHistorial = new Button();
             btnRechazarSolicitud = new Button();
@@ -74,6 +91,19 @@
             lblFiltroEstado = new Label();
             lblBuscarSolicitud = new Label();
             lblTituloHistorial = new Label();
+            pnlListaDonantes = new Panel();
+            dgvDonantes = new DataGridView();
+            btnVolverDonantes = new Button();
+            btnActualizarDonantes = new Button();
+            btnLimpiarDonante = new Button();
+            btnGuardarDonante = new Button();
+            txtCorreoDonante = new TextBox();
+            txtNombreDonante = new TextBox();
+            txtTelefonoDonante = new TextBox();
+            lblCorreoDonante = new Label();
+            lblTelefonoDonante = new Label();
+            lblNombreDonante = new Label();
+            lblTituloDonantes = new Label();
             pnelSuperior.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picSolicitudesNuevas).BeginInit();
             pnelMenu.SuspendLayout();
@@ -85,8 +115,13 @@
             pnlTarjetaInicio.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picInicio).BeginInit();
             pnlNuevaSolicitud.SuspendLayout();
+            pnlGestionDonaciones.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvDonaciones).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudMontoDonacion).BeginInit();
             pnlHistorialSolicitudes.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvHistorialSolicitudes).BeginInit();
+            pnlListaDonantes.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvDonantes).BeginInit();
             SuspendLayout();
             // 
             // pnelSuperior
@@ -138,6 +173,7 @@
             btnGestionDonaciones.TabIndex = 9;
             btnGestionDonaciones.Text = "Gestión de Donaciones";
             btnGestionDonaciones.UseVisualStyleBackColor = true;
+            btnGestionDonaciones.Click += btnGestionDonaciones_Click;
             // 
             // picGestionDonaciones
             // 
@@ -190,6 +226,7 @@
             btnListaDonantes.TabIndex = 5;
             btnListaDonantes.Text = "Lista de Donantes";
             btnListaDonantes.UseVisualStyleBackColor = true;
+            btnListaDonantes.Click += btnListaDonantes_Click;
             // 
             // btnInicio
             // 
@@ -200,6 +237,7 @@
             btnInicio.TabIndex = 7;
             btnInicio.Text = "Inicio";
             btnInicio.UseVisualStyleBackColor = true;
+            btnInicio.Click += btnInicio_Click;
             // 
             // pnlTarjetaDonantes
             // 
@@ -428,6 +466,197 @@
             lblNuevaSolicitud.Text = "Nueva Solicitud";
             lblNuevaSolicitud.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // pnlGestionDonaciones
+            // 
+            pnlGestionDonaciones.Controls.Add(dgvDonaciones);
+            pnlGestionDonaciones.Controls.Add(btnActualizarDonaciones);
+            pnlGestionDonaciones.Controls.Add(btnVolverDonaciones);
+            pnlGestionDonaciones.Controls.Add(btnLimpiarDonacion);
+            pnlGestionDonaciones.Controls.Add(btnGuardarDonacion);
+            pnlGestionDonaciones.Controls.Add(txtDescripcionDonacion);
+            pnlGestionDonaciones.Controls.Add(lblDescripcionDonacion);
+            pnlGestionDonaciones.Controls.Add(dtpFechaDonacion);
+            pnlGestionDonaciones.Controls.Add(lblFechaDonacion);
+            pnlGestionDonaciones.Controls.Add(nudMontoDonacion);
+            pnlGestionDonaciones.Controls.Add(lblMontoDonacion);
+            pnlGestionDonaciones.Controls.Add(cmbTipoDonacion);
+            pnlGestionDonaciones.Controls.Add(cmbDonante);
+            pnlGestionDonaciones.Controls.Add(lblTipoDonacion);
+            pnlGestionDonaciones.Controls.Add(lblDonante);
+            pnlGestionDonaciones.Controls.Add(lblTituloDonaciones);
+            pnlGestionDonaciones.Dock = DockStyle.Fill;
+            pnlGestionDonaciones.Location = new Point(0, 0);
+            pnlGestionDonaciones.Name = "pnlGestionDonaciones";
+            pnlGestionDonaciones.Size = new Size(859, 641);
+            pnlGestionDonaciones.TabIndex = 16;
+            pnlGestionDonaciones.Visible = false;
+            // 
+            // dgvDonaciones
+            // 
+            dgvDonaciones.AllowUserToAddRows = false;
+            dgvDonaciones.AllowUserToDeleteRows = false;
+            dgvDonaciones.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvDonaciones.BackgroundColor = Color.White;
+            dgvDonaciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDonaciones.Location = new Point(40, 480);
+            dgvDonaciones.Name = "dgvDonaciones";
+            dgvDonaciones.ReadOnly = true;
+            dgvDonaciones.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvDonaciones.Size = new Size(660, 125);
+            dgvDonaciones.TabIndex = 16;
+            // 
+            // btnActualizarDonaciones
+            // 
+            btnActualizarDonaciones.FlatStyle = FlatStyle.Flat;
+            btnActualizarDonaciones.Location = new Point(292, 410);
+            btnActualizarDonaciones.Name = "btnActualizarDonaciones";
+            btnActualizarDonaciones.Size = new Size(120, 40);
+            btnActualizarDonaciones.TabIndex = 15;
+            btnActualizarDonaciones.Text = "Actualizar";
+            btnActualizarDonaciones.UseVisualStyleBackColor = true;
+            btnActualizarDonaciones.Click += btnActualizarDonaciones_Click;
+            // 
+            // btnVolverDonaciones
+            // 
+            btnVolverDonaciones.FlatStyle = FlatStyle.Flat;
+            btnVolverDonaciones.ForeColor = Color.Silver;
+            btnVolverDonaciones.Location = new Point(418, 410);
+            btnVolverDonaciones.Name = "btnVolverDonaciones";
+            btnVolverDonaciones.Size = new Size(120, 40);
+            btnVolverDonaciones.TabIndex = 14;
+            btnVolverDonaciones.Text = "Volver";
+            btnVolverDonaciones.UseVisualStyleBackColor = true;
+            btnVolverDonaciones.Click += btnVolverDonaciones_Click;
+            // 
+            // btnLimpiarDonacion
+            // 
+            btnLimpiarDonacion.FlatStyle = FlatStyle.Flat;
+            btnLimpiarDonacion.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLimpiarDonacion.ForeColor = Color.Red;
+            btnLimpiarDonacion.Location = new Point(166, 410);
+            btnLimpiarDonacion.Name = "btnLimpiarDonacion";
+            btnLimpiarDonacion.Size = new Size(120, 40);
+            btnLimpiarDonacion.TabIndex = 13;
+            btnLimpiarDonacion.Text = "Limpiar";
+            btnLimpiarDonacion.UseVisualStyleBackColor = true;
+            btnLimpiarDonacion.Click += btnLimpiarDonacion_Click;
+            // 
+            // btnGuardarDonacion
+            // 
+            btnGuardarDonacion.FlatStyle = FlatStyle.Flat;
+            btnGuardarDonacion.ForeColor = Color.LightGreen;
+            btnGuardarDonacion.Location = new Point(40, 410);
+            btnGuardarDonacion.Name = "btnGuardarDonacion";
+            btnGuardarDonacion.Size = new Size(120, 40);
+            btnGuardarDonacion.TabIndex = 12;
+            btnGuardarDonacion.Text = "Guardar Donación";
+            btnGuardarDonacion.UseVisualStyleBackColor = true;
+            btnGuardarDonacion.Click += btnGuardarDonacion_Click;
+            // 
+            // txtDescripcionDonacion
+            // 
+            txtDescripcionDonacion.Location = new Point(40, 305);
+            txtDescripcionDonacion.Multiline = true;
+            txtDescripcionDonacion.Name = "txtDescripcionDonacion";
+            txtDescripcionDonacion.ScrollBars = ScrollBars.Vertical;
+            txtDescripcionDonacion.Size = new Size(660, 75);
+            txtDescripcionDonacion.TabIndex = 11;
+            // 
+            // lblDescripcionDonacion
+            // 
+            lblDescripcionDonacion.AutoSize = true;
+            lblDescripcionDonacion.Location = new Point(40, 280);
+            lblDescripcionDonacion.Name = "lblDescripcionDonacion";
+            lblDescripcionDonacion.Size = new Size(150, 15);
+            lblDescripcionDonacion.TabIndex = 10;
+            lblDescripcionDonacion.Text = "Descripción de la donación";
+            lblDescripcionDonacion.Click += label1_Click;
+            // 
+            // dtpFechaDonacion
+            // 
+            dtpFechaDonacion.CustomFormat = "dd/MM/yyyy HH:mm";
+            dtpFechaDonacion.Format = DateTimePickerFormat.Custom;
+            dtpFechaDonacion.Location = new Point(400, 215);
+            dtpFechaDonacion.Name = "dtpFechaDonacion";
+            dtpFechaDonacion.ShowUpDown = true;
+            dtpFechaDonacion.Size = new Size(300, 23);
+            dtpFechaDonacion.TabIndex = 9;
+            // 
+            // lblFechaDonacion
+            // 
+            lblFechaDonacion.AutoSize = true;
+            lblFechaDonacion.Location = new Point(400, 190);
+            lblFechaDonacion.Name = "lblFechaDonacion";
+            lblFechaDonacion.Size = new Size(74, 15);
+            lblFechaDonacion.TabIndex = 8;
+            lblFechaDonacion.Text = "Fecha y hora";
+            // 
+            // nudMontoDonacion
+            // 
+            nudMontoDonacion.DecimalPlaces = 2;
+            nudMontoDonacion.Location = new Point(40, 215);
+            nudMontoDonacion.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            nudMontoDonacion.Name = "nudMontoDonacion";
+            nudMontoDonacion.Size = new Size(300, 23);
+            nudMontoDonacion.TabIndex = 7;
+            nudMontoDonacion.Enter += nudMontoDonacion_Enter;
+            // 
+            // lblMontoDonacion
+            // 
+            lblMontoDonacion.AutoSize = true;
+            lblMontoDonacion.Location = new Point(40, 190);
+            lblMontoDonacion.Name = "lblMontoDonacion";
+            lblMontoDonacion.Size = new Size(66, 15);
+            lblMontoDonacion.TabIndex = 6;
+            lblMontoDonacion.Text = "Monto (Bs)";
+            // 
+            // cmbTipoDonacion
+            // 
+            cmbTipoDonacion.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTipoDonacion.FormattingEnabled = true;
+            cmbTipoDonacion.Items.AddRange(new object[] { "Monetaria", "Material" });
+            cmbTipoDonacion.Location = new Point(400, 125);
+            cmbTipoDonacion.Name = "cmbTipoDonacion";
+            cmbTipoDonacion.Size = new Size(300, 23);
+            cmbTipoDonacion.TabIndex = 5;
+            // 
+            // cmbDonante
+            // 
+            cmbDonante.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbDonante.FormattingEnabled = true;
+            cmbDonante.Location = new Point(40, 125);
+            cmbDonante.Name = "cmbDonante";
+            cmbDonante.Size = new Size(300, 23);
+            cmbDonante.TabIndex = 3;
+            // 
+            // lblTipoDonacion
+            // 
+            lblTipoDonacion.AutoSize = true;
+            lblTipoDonacion.Location = new Point(400, 100);
+            lblTipoDonacion.Name = "lblTipoDonacion";
+            lblTipoDonacion.Size = new Size(100, 15);
+            lblTipoDonacion.TabIndex = 2;
+            lblTipoDonacion.Text = "Tipo de donación";
+            // 
+            // lblDonante
+            // 
+            lblDonante.AutoSize = true;
+            lblDonante.Location = new Point(40, 100);
+            lblDonante.Name = "lblDonante";
+            lblDonante.Size = new Size(52, 15);
+            lblDonante.TabIndex = 1;
+            lblDonante.Text = "Donante";
+            // 
+            // lblTituloDonaciones
+            // 
+            lblTituloDonaciones.AutoSize = true;
+            lblTituloDonaciones.Font = new Font("Segoe UI Symbol", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTituloDonaciones.Location = new Point(30, 25);
+            lblTituloDonaciones.Name = "lblTituloDonaciones";
+            lblTituloDonaciones.Size = new Size(282, 32);
+            lblTituloDonaciones.TabIndex = 0;
+            lblTituloDonaciones.Text = "Gestión de Donaciones";
+            // 
             // pnlHistorialSolicitudes
             // 
             pnlHistorialSolicitudes.AutoScroll = true;
@@ -575,23 +804,171 @@
             lblTituloHistorial.TabIndex = 0;
             lblTituloHistorial.Text = "Historial de Solicitudes";
             // 
+            // pnlListaDonantes
+            // 
+            pnlListaDonantes.Controls.Add(dgvDonantes);
+            pnlListaDonantes.Controls.Add(btnVolverDonantes);
+            pnlListaDonantes.Controls.Add(btnActualizarDonantes);
+            pnlListaDonantes.Controls.Add(btnLimpiarDonante);
+            pnlListaDonantes.Controls.Add(btnGuardarDonante);
+            pnlListaDonantes.Controls.Add(txtCorreoDonante);
+            pnlListaDonantes.Controls.Add(txtNombreDonante);
+            pnlListaDonantes.Controls.Add(txtTelefonoDonante);
+            pnlListaDonantes.Controls.Add(lblCorreoDonante);
+            pnlListaDonantes.Controls.Add(lblTelefonoDonante);
+            pnlListaDonantes.Controls.Add(lblNombreDonante);
+            pnlListaDonantes.Controls.Add(lblTituloDonantes);
+            pnlListaDonantes.Dock = DockStyle.Fill;
+            pnlListaDonantes.Location = new Point(0, 0);
+            pnlListaDonantes.Name = "pnlListaDonantes";
+            pnlListaDonantes.Size = new Size(859, 641);
+            pnlListaDonantes.TabIndex = 18;
+            pnlListaDonantes.Visible = false;
+            // 
+            // dgvDonantes
+            // 
+            dgvDonantes.AllowUserToAddRows = false;
+            dgvDonantes.AllowUserToDeleteRows = false;
+            dgvDonantes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvDonantes.BackgroundColor = Color.White;
+            dgvDonantes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDonantes.Location = new Point(40, 350);
+            dgvDonantes.Name = "dgvDonantes";
+            dgvDonantes.ReadOnly = true;
+            dgvDonantes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvDonantes.Size = new Size(660, 240);
+            dgvDonantes.TabIndex = 11;
+            // 
+            // btnVolverDonantes
+            // 
+            btnVolverDonantes.FlatStyle = FlatStyle.Flat;
+            btnVolverDonantes.Location = new Point(490, 280);
+            btnVolverDonantes.Name = "btnVolverDonantes";
+            btnVolverDonantes.Size = new Size(120, 40);
+            btnVolverDonantes.TabIndex = 10;
+            btnVolverDonantes.Text = "Volver";
+            btnVolverDonantes.UseVisualStyleBackColor = true;
+            btnVolverDonantes.Click += btnVolverDonantes_Click;
+            // 
+            // btnActualizarDonantes
+            // 
+            btnActualizarDonantes.FlatStyle = FlatStyle.Flat;
+            btnActualizarDonantes.Location = new Point(350, 280);
+            btnActualizarDonantes.Name = "btnActualizarDonantes";
+            btnActualizarDonantes.Size = new Size(120, 40);
+            btnActualizarDonantes.TabIndex = 9;
+            btnActualizarDonantes.Text = "Actualizar";
+            btnActualizarDonantes.UseVisualStyleBackColor = true;
+            btnActualizarDonantes.Click += btnActualizarDonantes_Click;
+            // 
+            // btnLimpiarDonante
+            // 
+            btnLimpiarDonante.FlatStyle = FlatStyle.Flat;
+            btnLimpiarDonante.Location = new Point(210, 280);
+            btnLimpiarDonante.Name = "btnLimpiarDonante";
+            btnLimpiarDonante.Size = new Size(120, 40);
+            btnLimpiarDonante.TabIndex = 8;
+            btnLimpiarDonante.Text = "Limpiar";
+            btnLimpiarDonante.UseVisualStyleBackColor = true;
+            btnLimpiarDonante.Click += btnLimpiarDonante_Click;
+            // 
+            // btnGuardarDonante
+            // 
+            btnGuardarDonante.FlatStyle = FlatStyle.Flat;
+            btnGuardarDonante.Location = new Point(40, 280);
+            btnGuardarDonante.Name = "btnGuardarDonante";
+            btnGuardarDonante.Size = new Size(150, 40);
+            btnGuardarDonante.TabIndex = 7;
+            btnGuardarDonante.Text = "Guardar";
+            btnGuardarDonante.UseVisualStyleBackColor = true;
+            btnGuardarDonante.Click += btnGuardarDonante_Click;
+            // 
+            // txtCorreoDonante
+            // 
+            txtCorreoDonante.Location = new Point(40, 215);
+            txtCorreoDonante.Multiline = true;
+            txtCorreoDonante.Name = "txtCorreoDonante";
+            txtCorreoDonante.PlaceholderText = "Ej. example@gmail.com";
+            txtCorreoDonante.Size = new Size(660, 30);
+            txtCorreoDonante.TabIndex = 6;
+            // 
+            // txtNombreDonante
+            // 
+            txtNombreDonante.Location = new Point(40, 120);
+            txtNombreDonante.Multiline = true;
+            txtNombreDonante.Name = "txtNombreDonante";
+            txtNombreDonante.PlaceholderText = "Ej. Juan Pérez";
+            txtNombreDonante.Size = new Size(300, 23);
+            txtNombreDonante.TabIndex = 5;
+            // 
+            // txtTelefonoDonante
+            // 
+            txtTelefonoDonante.Location = new Point(400, 120);
+            txtTelefonoDonante.Multiline = true;
+            txtTelefonoDonante.Name = "txtTelefonoDonante";
+            txtTelefonoDonante.PlaceholderText = "Ej. 12345678";
+            txtTelefonoDonante.Size = new Size(300, 23);
+            txtTelefonoDonante.TabIndex = 4;
+            // 
+            // lblCorreoDonante
+            // 
+            lblCorreoDonante.AutoSize = true;
+            lblCorreoDonante.Font = new Font("Segoe UI Historic", 12F, FontStyle.Bold);
+            lblCorreoDonante.Location = new Point(40, 191);
+            lblCorreoDonante.Name = "lblCorreoDonante";
+            lblCorreoDonante.Size = new Size(156, 21);
+            lblCorreoDonante.TabIndex = 3;
+            lblCorreoDonante.Text = "Correo electrónico";
+            // 
+            // lblTelefonoDonante
+            // 
+            lblTelefonoDonante.AutoSize = true;
+            lblTelefonoDonante.Font = new Font("Segoe UI Historic", 12F, FontStyle.Bold);
+            lblTelefonoDonante.Location = new Point(400, 96);
+            lblTelefonoDonante.Name = "lblTelefonoDonante";
+            lblTelefonoDonante.Size = new Size(78, 21);
+            lblTelefonoDonante.TabIndex = 2;
+            lblTelefonoDonante.Text = "Teléfono";
+            // 
+            // lblNombreDonante
+            // 
+            lblNombreDonante.AutoSize = true;
+            lblNombreDonante.Font = new Font("Segoe UI Historic", 12F, FontStyle.Bold);
+            lblNombreDonante.Location = new Point(37, 95);
+            lblNombreDonante.Name = "lblNombreDonante";
+            lblNombreDonante.Size = new Size(152, 21);
+            lblNombreDonante.TabIndex = 1;
+            lblNombreDonante.Text = "Nombre completo";
+            // 
+            // lblTituloDonantes
+            // 
+            lblTituloDonantes.AutoSize = true;
+            lblTituloDonantes.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTituloDonantes.Location = new Point(30, 25);
+            lblTituloDonantes.Name = "lblTituloDonantes";
+            lblTituloDonantes.Size = new Size(242, 37);
+            lblTituloDonantes.TabIndex = 0;
+            lblTituloDonantes.Text = "Lista de donantes";
+            // 
             // FrmSolicitudes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MidnightBlue;
             ClientSize = new Size(859, 641);
-            Controls.Add(pnlTarjetaInicio);
+            Controls.Add(pnlListaDonantes);
             Controls.Add(pnlTarjetaDonantes);
+            Controls.Add(pnelSuperior);
             Controls.Add(pnlContenido);
             Controls.Add(pnelMenu);
-            Controls.Add(pnelSuperior);
-            Controls.Add(pnlHistorialSolicitudes);
+            Controls.Add(pnlTarjetaInicio);
+            Controls.Add(pnlGestionDonaciones);
             Controls.Add(pnlNuevaSolicitud);
+            Controls.Add(pnlHistorialSolicitudes);
             ForeColor = Color.White;
             Name = "FrmSolicitudes";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Gestion de Donaciones";
+            Text = "Gestión de Solicitudes";
             WindowState = FormWindowState.Maximized;
             pnelSuperior.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)picSolicitudesNuevas).EndInit();
@@ -605,9 +982,16 @@
             ((System.ComponentModel.ISupportInitialize)picInicio).EndInit();
             pnlNuevaSolicitud.ResumeLayout(false);
             pnlNuevaSolicitud.PerformLayout();
+            pnlGestionDonaciones.ResumeLayout(false);
+            pnlGestionDonaciones.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvDonaciones).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudMontoDonacion).EndInit();
             pnlHistorialSolicitudes.ResumeLayout(false);
             pnlHistorialSolicitudes.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvHistorialSolicitudes).EndInit();
+            pnlListaDonantes.ResumeLayout(false);
+            pnlListaDonantes.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvDonantes).EndInit();
             ResumeLayout(false);
         }
 
@@ -652,12 +1036,40 @@
         private Label lblBuscarSolicitud;
         private TextBox txtBuscarSolicitud;
         private ComboBox cmbFiltroEstado;
-        private Label label1;
+        private Label lblTituloDonaciones;
         private TextBox txtObservacionAdmin;
         private Button btnVolverHistorial;
         private Button btnRechazarSolicitud;
         private Button btnAprobarSolicitud;
         private Button btnActualizarHistorial;
-        private Panel panel1;
+        private Panel pnlGestionDonaciones;
+        private Label lblTipoDonacion;
+        private Label lblDonante;
+        private ComboBox cmbDonante;
+        private Label lblMontoDonacion;
+        private ComboBox cmbTipoDonacion;
+        private DateTimePicker dtpFechaDonacion;
+        private Label lblFechaDonacion;
+        private NumericUpDown nudMontoDonacion;
+        private TextBox txtDescripcionDonacion;
+        private Label lblDescripcionDonacion;
+        private Button btnActualizarDonaciones;
+        private Button btnVolverDonaciones;
+        private Button btnLimpiarDonacion;
+        private Button btnGuardarDonacion;
+        private DataGridView dgvDonaciones;
+        private Panel pnlListaDonantes;
+        private TextBox txtCorreoDonante;
+        private TextBox txtNombreDonante;
+        private TextBox txtTelefonoDonante;
+        private Label lblCorreoDonante;
+        private Label lblTelefonoDonante;
+        private Label lblNombreDonante;
+        private Label lblTituloDonantes;
+        private Button btnVolverDonantes;
+        private Button btnActualizarDonantes;
+        private Button btnLimpiarDonante;
+        private DataGridView dgvDonantes;
+        private Button btnGuardarDonante;
     }
 }
