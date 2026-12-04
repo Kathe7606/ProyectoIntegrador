@@ -1,23 +1,246 @@
-﻿using System;
-using System.Collections.Generic;
+﻿
+using System;
+using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Text;
+using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using ProyectoIntegrador.Servicios;
 
 namespace ProyectoIntegrador.Formularios
 {
     public class almacen : Form
     {
-        private Label lbl1Kg;
-        private Label lblDias;
+        private Circulo circuloStock;
+        private Circulo circuloDias;
+        private NumericUpDown nudGatos;
+
+        private decimal stock = 0;
+        private int numeroGatos = 0;
+        private decimal consumoGato = 0.25m;
 
         public almacen()
         {
             CrearVentana();
+            CargarGatos();
+            CargarStock();
         }
+
+        private void CargarGatos()
+        {
+            try
+            {
+                using (SqlConnection con = Conexion.ObtenerConexion())
+                {
+                    con.Open();
+
+                    string sql = "SELECT COUNT(*) FROM GATOS";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        numeroGatos = Convert.ToInt32(
+                            cmd.ExecuteScalar());
+                    }
+                }
+
+                nudGatos.Value = numeroGatos;
+                CalcularPrediccion();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error al cargar gatos: " + ex.Message);
+            }
+        }
+
+        private void CargarStock()
+        {
+            try
+            {
+                using (SqlConnection con = Conexion.ObtenerConexion())
+                {
+                    con.Open();
+
+                    string sql =
+                        "SELECT cantidad_kg FROM ALMACEN " +
+                        "WHERE id_almacen = 1";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        object resultado = cmd.ExecuteScalar();
+
+                        if (resultado == null ||
+                            resultado == DBNull.Value)
+                        {
+                            MessageBox.Show(
+                                "No existe el registro del almacén.");
+                            return;
+                        }
+
+                        stock = Convert.ToDecimal(resultado);
+                    }
+                }
+
+                CalcularPrediccion();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error al cargar almacén: " + ex.Message);
+            }
+        }
+
+
+        private void CalcularPrediccion()
+        {
+            decimal consumoDiario = numeroGatos * consumoGato;
+            decimal diasRestantes = 0;
+
+            if (consumoDiario > 0)
+            {
+                diasRestantes = stock / consumoDiario;
+            }
+
+            circuloStock.Valor =
+                stock.ToString("0.##") + " Kg";
+
+            circuloDias.Valor =
+                diasRestantes.ToString("0.0") + " días";
+        }
+
+
+        private void AgregarCroquetas()
+        {
+            Form ventana = new Form();
+
+            ventana.Text = "Administrar croquetas";
+            ventana.StartPosition = FormStartPosition.CenterParent;
+            ventana.ClientSize = new Size(350, 180);
+            ventana.FormBorderStyle = FormBorderStyle.FixedDialog;
+            ventana.MaximizeBox = false;
+            ventana.MinimizeBox = false;
+
+            Label texto = new Label();
+            texto.Text = "Cantidad de croquetas (Kg):";
+            texto.Location = new Point(30, 20);
+            texto.Size = new Size(290, 30);
+            ventana.Controls.Add(texto);
+
+            NumericUpDown cantidad = new NumericUpDown();
+            cantidad.DecimalPlaces = 2;
+            cantidad.Increment = 0.25m;
+            cantidad.Minimum = 0.01m;
+            cantidad.Maximum = 10000;
+            cantidad.Value = 1;
+            cantidad.Location = new Point(30, 60);
+            cantidad.Size = new Size(290, 25);
+            ventana.Controls.Add(cantidad);
+
+            Button guardar = new Button();
+            guardar.Text = "Guardar";
+            guardar.Location = new Point(55, 110);
+            guardar.Size = new Size(110, 35);
+            ventana.Controls.Add(guardar);
+
+            Button quitar = new Button();
+            quitar.Text = "Quitar";
+            quitar.Location = new Point(185, 110);
+            quitar.Size = new Size(110, 35);
+            ventana.Controls.Add(quitar);
+
+            guardar.Click += (sender, e) =>
+            {
+                try
+                {
+                    using (SqlConnection con = Conexion.ObtenerConexion())
+                    {
+                        con.Open();
+
+                        string sql =
+                            "UPDATE ALMACEN " +
+                            "SET cantidad_kg = cantidad_kg + @cantidad " +
+                            "WHERE id_almacen = 1";
+
+                        using (SqlCommand cmd = new SqlCommand(sql, con))
+                        {
+                            SqlParameter parametro = cmd.Parameters.Add(
+                                "@cantidad",
+                                System.Data.SqlDbType.Decimal);
+
+                            parametro.Precision = 12;
+                            parametro.Scale = 2;
+                            parametro.Value = cantidad.Value;
+
+                            int filas = cmd.ExecuteNonQuery();
+
+                            if (filas == 0)
+                            {
+                                MessageBox.Show("No se encontró el almacén.");
+                                return;
+                            }
+                        }
+                    }
+
+                    CargarStock();
+                    MessageBox.Show("Croquetas agregadas correctamente.");
+                    ventana.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al guardar: " + ex.Message);
+                }
+            };
+
+            quitar.Click += (sender, e) =>
+            {
+                try
+                {
+                    using (SqlConnection con = Conexion.ObtenerConexion())
+                    {
+                        con.Open();
+
+                        string sql =
+                            "UPDATE ALMACEN " +
+                            "SET cantidad_kg = cantidad_kg - @cantidad " +
+                            "WHERE id_almacen = 1 " +
+                            "AND cantidad_kg >= @cantidad";
+
+                        using (SqlCommand cmd = new SqlCommand(sql, con))
+                        {
+                            SqlParameter parametro = cmd.Parameters.Add(
+                                "@cantidad",
+                                System.Data.SqlDbType.Decimal);
+
+                            parametro.Precision = 12;
+                            parametro.Scale = 2;
+                            parametro.Value = cantidad.Value;
+
+                            int filas = cmd.ExecuteNonQuery();
+
+                            if (filas == 0)
+                            {
+                                MessageBox.Show(
+                                    "No hay suficientes croquetas o no existe el almacén.");
+                                return;
+                            }
+                        }
+                    }
+
+                    CargarStock();
+                    MessageBox.Show("Croquetas retiradas correctamente.");
+                    ventana.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al quitar: " + ex.Message);
+                }
+            };
+
+            ventana.ShowDialog(this);
+        }
+
 
         private void CrearVentana()
         {
-            //ventana
             this.Text = "Almacen";
             this.StartPosition = FormStartPosition.CenterScreen;
             this.ClientSize = new Size(800, 450);
@@ -25,42 +248,52 @@ namespace ProyectoIntegrador.Formularios
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
 
-            //barra
             Panel barra = new Panel();
             barra.BackColor = Color.FromArgb(5, 30, 70);
             barra.Location = new Point(0, 0);
             barra.Size = new Size(800, 50);
             this.Controls.Add(barra);
 
-            //login
             Button btnInicio = new Button();
             btnInicio.Text = "⌂";
             btnInicio.Font = new Font("Segoe UI", 20);
             btnInicio.ForeColor = Color.White;
-            btnInicio.BackColor = Color.Transparent;
+            btnInicio.BackColor = Color.FromArgb(5, 30, 70);
             btnInicio.FlatStyle = FlatStyle.Flat;
             btnInicio.FlatAppearance.BorderSize = 0;
             btnInicio.Location = new Point(735, 4);
             btnInicio.Size = new Size(45, 40);
             barra.Controls.Add(btnInicio);
+
             btnInicio.Click += (sender, e) =>
             {
-                FrmMenuPrincipal menuPrincipal = new FrmMenuPrincipal();
-                menuPrincipal.Show();
+                FrmMenuPrincipal menu =
+                    Application.OpenForms["FrmMenuPrincipal"]
+                    as FrmMenuPrincipal;
+
+                if (menu != null)
+                {
+                    menu.Show();
+                }
+                else
+                {
+                    menu = new FrmMenuPrincipal();
+                    menu.Show();
+                }
+
                 this.Close();
             };
 
-            //titu
-            Label titu = new Label();
-            titu.Text = "Almacen";
-            titu.ForeColor = Color.White;
-            titu.Font = new Font("Segoe UI", 20, FontStyle.Bold);
-            titu.TextAlign = ContentAlignment.MiddleCenter;
-            titu.Location = new Point(250, 55);
-            titu.Size = new Size(300, 45);
-            this.Controls.Add(titu);
+            Label titulo = new Label();
+            titulo.Text = "Almacen";
+            titulo.ForeColor = Color.White;
+            titulo.Font = new Font(
+                "Segoe UI", 20, FontStyle.Bold);
+            titulo.TextAlign = ContentAlignment.MiddleCenter;
+            titulo.Location = new Point(250, 55);
+            titulo.Size = new Size(300, 45);
+            this.Controls.Add(titulo);
 
-            //cantidad de croquetas
             Label cant = new Label();
             cant.Text = "Cantidad de\ncroquetas";
             cant.ForeColor = Color.White;
@@ -70,47 +303,46 @@ namespace ProyectoIntegrador.Formularios
             cant.Size = new Size(160, 65);
             this.Controls.Add(cant);
 
-            //circu izquierda
-            Panel izquierda = CrearCirculo(55, 190, 140, 140);
-            this.Controls.Add(izquierda);
+            circuloStock = new Circulo();
+            circuloStock.Location = new Point(55, 190);
+            circuloStock.Size = new Size(140, 140);
+            circuloStock.Valor = "0 Kg";
+            this.Controls.Add(circuloStock);
 
-            //cantidad
-            lbl1Kg = new Label();
-            lbl1Kg.Text = "82 Kg";
-            lbl1Kg.ForeColor = Color.White;
-            lbl1Kg.Font = new Font("Segoe UI", 27);
-            lbl1Kg.TextAlign = ContentAlignment.MiddleCenter;
-            lbl1Kg.BackColor = Color.Transparent;
-            lbl1Kg.Location = new Point(55, 230);
-            lbl1Kg.Size = new Size(140, 60);
-            this.Controls.Add(lbl1Kg);
+            Circulo circuloCentral = new Circulo();
+            circuloCentral.Location = new Point(330, 110);
+            circuloCentral.Size = new Size(140, 140);
+            circuloCentral.Valor = "";
+            this.Controls.Add(circuloCentral);
 
-            //circu central
-            Panel centro = CrearCirculo(330, 110, 140, 140);
-            this.Controls.Add(centro);
+            Button btnAgregarCroquetas = new Button();
+            btnAgregarCroquetas.Text = "📝";
+            btnAgregarCroquetas.Font = new Font(
+                "Segoe UI Emoji", 48);
+            btnAgregarCroquetas.ForeColor = Color.White;
+            btnAgregarCroquetas.BackColor =
+                Color.FromArgb(7, 38, 88);
+            btnAgregarCroquetas.FlatStyle = FlatStyle.Flat;
+            btnAgregarCroquetas.FlatAppearance.BorderSize = 0;
+            btnAgregarCroquetas.Location = new Point(345, 125);
+            btnAgregarCroquetas.Size = new Size(110, 110);
+            btnAgregarCroquetas.Cursor = Cursors.Hand;
+            this.Controls.Add(btnAgregarCroquetas);
 
-            //icono central
-            Label icono = new Label();
-            icono.Text = "📝";
-            icono.Font = new Font("Segoe UI Emoji", 55);
-            icono.ForeColor = Color.White;
-            icono.TextAlign = ContentAlignment.MiddleCenter;
-            icono.BackColor = Color.Transparent;
-            icono.Location = new Point(340, 115);
-            icono.Size = new Size(120, 120);
-            this.Controls.Add(icono);
+            btnAgregarCroquetas.Click += (sender, e) =>
+            {
+                AgregarCroquetas();
+            };
 
-            //forma de agregar
             Label agregar = new Label();
             agregar.Text = "Agregar cantidad\nde croquetas";
             agregar.Font = new Font("Segoe UI", 13);
             agregar.ForeColor = Color.White;
             agregar.TextAlign = ContentAlignment.MiddleCenter;
             agregar.Location = new Point(310, 255);
-            agregar.Size = new Size(180, 50);
+            agregar.Size = new Size(180, 55);
             this.Controls.Add(agregar);
 
-            //proyecccion
             Label durac = new Label();
             durac.Text = "Duración\nde croquetas";
             durac.Font = new Font("Segoe UI", 13);
@@ -120,45 +352,65 @@ namespace ProyectoIntegrador.Formularios
             durac.Size = new Size(180, 65);
             this.Controls.Add(durac);
 
-            //circu derecho
-            Panel derecha = CrearCirculo(600, 190, 140, 140);
-            this.Controls.Add(derecha);
+            circuloDias = new Circulo();
+            circuloDias.Location = new Point(600, 190);
+            circuloDias.Size = new Size(140, 140);
+            circuloDias.Valor = "0 días";
+            this.Controls.Add(circuloDias);
 
-            //dias
-            lblDias = new Label();
-            lblDias.Text = "16 días";
-            lblDias.ForeColor = Color.White;
-            lblDias.Font = new Font("Segoe UI", 27);
-            lblDias.TextAlign = ContentAlignment.MiddleCenter;
-            lblDias.BackColor = Color.Transparent;
-            lblDias.Location = new Point(600, 230);
-            lblDias.Size = new Size(140, 60);
-            this.Controls.Add(lblDias);
+            Label lblGatos = new Label();
+            lblGatos.Text = "Número de gatos:";
+            lblGatos.ForeColor = Color.White;
+            lblGatos.Font = new Font("Segoe UI", 11);
+            lblGatos.Location = new Point(255, 375);
+            lblGatos.Size = new Size(150, 30);
+            this.Controls.Add(lblGatos);
 
-            //Posicion de iconos
-            lbl1Kg.BringToFront();
-            lblDias.BringToFront();
-            icono.BringToFront();
-            agregar.BringToFront();
-            cant.BringToFront();
-            durac.BringToFront();
-            titu.BringToFront();
-        }
-        //circulos
-        private Panel CrearCirculo(
-            int x,
-            int y,
-            int ancho,
-            int alto)
-        {
-            Panel panel = new Panel();
+            nudGatos = new NumericUpDown();
+            nudGatos.Minimum = 0;
+            nudGatos.Maximum = 100000;
+            nudGatos.Location = new Point(420, 375);
+            nudGatos.Size = new Size(100, 25);
+            this.Controls.Add(nudGatos);
 
-            panel.Location = new Point(x, y);
-            panel.Size = new Size(ancho, alto);
-            panel.BackColor = Color.Transparent;
-
-            panel.Paint += (sender, e) =>
+            nudGatos.ValueChanged += (sender, e) =>
             {
+                numeroGatos = (int)nudGatos.Value;
+                CalcularPrediccion();
+            };
+
+            btnAgregarCroquetas.BringToFront();
+        }
+
+        private class Circulo : Control
+        {
+            private string valor = "";
+
+            [System.ComponentModel.DesignerSerializationVisibility(
+    System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+            public string Valor
+            {
+                get { return valor; }
+                set
+                {
+                    valor = value;
+                    Invalidate();
+                }
+            }
+
+            public Circulo()
+            {
+                SetStyle(
+                    ControlStyles.UserPaint |
+                    ControlStyles.AllPaintingInWmPaint |
+                    ControlStyles.OptimizedDoubleBuffer,
+                    true);
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+
                 e.Graphics.SmoothingMode =
                     SmoothingMode.AntiAlias;
 
@@ -168,12 +420,31 @@ namespace ProyectoIntegrador.Formularios
                         lapiz,
                         1,
                         1,
-                        ancho - 3,
-                        alto - 3);
+                        Width - 3,
+                        Height - 3);
                 }
-            };
 
-            return panel;
+                using (Font fuente = new Font(
+                    "Segoe UI", 22))
+                {
+                    using (Brush pincel =
+                        new SolidBrush(Color.White))
+                    {
+                        StringFormat formato = new StringFormat();
+                        formato.Alignment =
+                            StringAlignment.Center;
+                        formato.LineAlignment =
+                            StringAlignment.Center;
+
+                        e.Graphics.DrawString(
+                            Valor,
+                            fuente,
+                            pincel,
+                            ClientRectangle,
+                            formato);
+                    }
+                }
+            }
         }
     }
 }
