@@ -154,6 +154,7 @@
             btnSolicitudesNuevas.TabIndex = 4;
             btnSolicitudesNuevas.Text = "Solicitudes Nuevas";
             btnSolicitudesNuevas.UseVisualStyleBackColor = true;
+            btnSolicitudesNuevas.Click += btnSolicitudesNuevas_Click;
             // 
             // pnelMenu
             // 
@@ -216,6 +217,7 @@
             btnHistorial.TabIndex = 6;
             btnHistorial.Text = "Historial de Solicitudes";
             btnHistorial.UseVisualStyleBackColor = true;
+            btnHistorial.Click += btnHistorial_Click;
             // 
             // btnListaDonantes
             // 
@@ -712,6 +714,7 @@
             btnAprobarSolicitud.TabIndex = 10;
             btnAprobarSolicitud.Text = "Aprobar";
             btnAprobarSolicitud.UseVisualStyleBackColor = false;
+            btnAprobarSolicitud.Click += btnAprobarSolicitud_Click;
             // 
             // btnActualizarHistorial
             // 
@@ -741,6 +744,7 @@
             cmbFiltroEstado.Name = "cmbFiltroEstado";
             cmbFiltroEstado.Size = new Size(250, 23);
             cmbFiltroEstado.TabIndex = 7;
+            cmbFiltroEstado.SelectedIndexChanged += cmbFiltroEstado_SelectedIndexChanged;
             // 
             // txtBuscarSolicitud
             // 
