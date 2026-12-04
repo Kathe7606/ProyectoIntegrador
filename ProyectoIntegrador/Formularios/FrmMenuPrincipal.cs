@@ -35,9 +35,12 @@ namespace ProyectoIntegrador.Formularios
             MessageBox.Show("bienvenido al modulo de almacen");
         }
 
+
         private void btnDonaciones_Click(object sender, EventArgs e)
         {
-
+            ProyectoIntegrador.FrmSolicitudes solicitudes = new ProyectoIntegrador.FrmSolicitudes();
+            solicitudes.ShowDialog(this);
         }
+
     }
 }
