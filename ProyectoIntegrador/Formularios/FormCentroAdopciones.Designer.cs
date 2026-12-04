@@ -554,6 +554,7 @@
             button4.TabIndex = 2;
             button4.Text = "Solicitar adopción";
             button4.UseVisualStyleBackColor = false;
+            button4.Click += button4_Click;
             // 
             // label5
             // 
