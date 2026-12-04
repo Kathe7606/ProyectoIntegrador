@@ -34,6 +34,7 @@
             panelSolicitud = new Panel();
             txtSolicitud = new RichTextBox();
             labelInstrucciones = new Label();
+            btnEnviar = new Button();
             pnlEncabezado.SuspendLayout();
             panelSolicitud.SuspendLayout();
             SuspendLayout();
@@ -99,12 +100,27 @@
             labelInstrucciones.TabIndex = 0;
             labelInstrucciones.Text = "Escribe brevemente tu solicitud de adopción. Incluye tu nombre completo, edad, \r\ncelular, dirección y por qué deseas adoptar.";
             // 
+            // btnEnviar
+            // 
+            btnEnviar.BackColor = Color.MidnightBlue;
+            btnEnviar.FlatStyle = FlatStyle.Flat;
+            btnEnviar.Font = new Font("Arial Black", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnEnviar.ForeColor = SystemColors.ButtonFace;
+            btnEnviar.Location = new Point(20, 555);
+            btnEnviar.Name = "btnEnviar";
+            btnEnviar.Size = new Size(180, 45);
+            btnEnviar.TabIndex = 2;
+            btnEnviar.Text = "Enviar solicitud";
+            btnEnviar.UseVisualStyleBackColor = false;
+            btnEnviar.Click += btnEnviar_Click;
+            // 
             // FormSolicitudAdopcion
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MidnightBlue;
             ClientSize = new Size(734, 661);
+            Controls.Add(btnEnviar);
             Controls.Add(panelSolicitud);
             Controls.Add(pnlEncabezado);
             MaximizeBox = false;
@@ -128,5 +144,6 @@
         private Label labelInstrucciones;
         private RichTextBox txtSolicitud;
         private Button buttonVolverInicio1;
+        private Button btnEnviar;
     }
 }

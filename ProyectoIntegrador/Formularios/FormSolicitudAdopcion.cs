@@ -29,5 +29,31 @@ namespace ProyectoIntegrador.Formularios
         {
 
         }
+
+        private void btnEnviar_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSolicitud.Text))
+            {
+                MessageBox.Show(
+                    "Por favor, escribe tu solicitud antes de enviarla.",
+                    "Solicitud vacía",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            MessageBox.Show(
+                "¡Tu solicitud de adopción ha sido enviada con éxito!",
+                "Solicitud enviada",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
+
+            txtSolicitud.Clear();
+            this.Close();
+        }
     }
-}
+    }
+
