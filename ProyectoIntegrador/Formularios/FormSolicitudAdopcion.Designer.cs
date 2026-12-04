@@ -29,12 +29,11 @@
         private void InitializeComponent()
         {
             pnlEncabezado = new Panel();
-            lblTitulo = new Label();
             lblDescripcion = new Label();
+            lblTitulo = new Label();
             panelSolicitud = new Panel();
+            txtSolicitud = new RichTextBox();
             labelInstrucciones = new Label();
-            richtxtSolicitud = new RichTextBox();
-            buttonVolverInicio1 = new Button();
             pnlEncabezado.SuspendLayout();
             panelSolicitud.SuspendLayout();
             SuspendLayout();
@@ -49,17 +48,6 @@
             pnlEncabezado.Size = new Size(734, 110);
             pnlEncabezado.TabIndex = 0;
             // 
-            // lblTitulo
-            // 
-            lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Arial Rounded MT Bold", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTitulo.ForeColor = Color.White;
-            lblTitulo.Location = new Point(30, 20);
-            lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(324, 33);
-            lblTitulo.TabIndex = 0;
-            lblTitulo.Text = "Solicitud de Adopción";
-            // 
             // lblDescripcion
             // 
             lblDescripcion.AutoSize = true;
@@ -70,14 +58,35 @@
             lblDescripcion.TabIndex = 1;
             lblDescripcion.Text = "Completa tus datos para iniciar el proceso de adopción";
             // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Arial Rounded MT Bold", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(30, 20);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(324, 33);
+            lblTitulo.TabIndex = 0;
+            lblTitulo.Text = "Solicitud de Adopción";
+            lblTitulo.Click += lblTitulo_Click;
+            // 
             // panelSolicitud
             // 
-            panelSolicitud.Controls.Add(richtxtSolicitud);
+            panelSolicitud.Controls.Add(txtSolicitud);
             panelSolicitud.Controls.Add(labelInstrucciones);
             panelSolicitud.Location = new Point(20, 130);
             panelSolicitud.Name = "panelSolicitud";
             panelSolicitud.Size = new Size(695, 400);
             panelSolicitud.TabIndex = 1;
+            // 
+            // txtSolicitud
+            // 
+            txtSolicitud.Font = new Font("Arial Narrow", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSolicitud.Location = new Point(20, 90);
+            txtSolicitud.Name = "txtSolicitud";
+            txtSolicitud.Size = new Size(650, 270);
+            txtSolicitud.TabIndex = 1;
+            txtSolicitud.Text = "";
             // 
             // labelInstrucciones
             // 
@@ -90,36 +99,12 @@
             labelInstrucciones.TabIndex = 0;
             labelInstrucciones.Text = "Escribe brevemente tu solicitud de adopción. Incluye tu nombre completo, edad, \r\ncelular, dirección y por qué deseas adoptar.";
             // 
-            // richtxtSolicitud
-            // 
-            richtxtSolicitud.Font = new Font("Arial Narrow", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            richtxtSolicitud.Location = new Point(20, 90);
-            richtxtSolicitud.Name = "richtxtSolicitud";
-            richtxtSolicitud.Size = new Size(650, 270);
-            richtxtSolicitud.TabIndex = 1;
-            richtxtSolicitud.Text = "";
-            // 
-            // buttonVolverInicio1
-            // 
-            buttonVolverInicio1.BackColor = Color.DarkSlateBlue;
-            buttonVolverInicio1.FlatStyle = FlatStyle.Flat;
-            buttonVolverInicio1.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            buttonVolverInicio1.ForeColor = Color.White;
-            buttonVolverInicio1.Location = new Point(20, 555);
-            buttonVolverInicio1.Name = "buttonVolverInicio1";
-            buttonVolverInicio1.Size = new Size(170, 40);
-            buttonVolverInicio1.TabIndex = 3;
-            buttonVolverInicio1.Text = "← Volver al inicio";
-            buttonVolverInicio1.UseVisualStyleBackColor = false;
-            buttonVolverInicio1.Click += buttonVolverInicio1_Click;
-            // 
             // FormSolicitudAdopcion
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MidnightBlue;
             ClientSize = new Size(734, 661);
-            Controls.Add(buttonVolverInicio1);
             Controls.Add(panelSolicitud);
             Controls.Add(pnlEncabezado);
             MaximizeBox = false;
@@ -141,7 +126,7 @@
         private Label lblTitulo;
         private Panel panelSolicitud;
         private Label labelInstrucciones;
-        private RichTextBox richtxtSolicitud;
+        private RichTextBox txtSolicitud;
         private Button buttonVolverInicio1;
     }
 }

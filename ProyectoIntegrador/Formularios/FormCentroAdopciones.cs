@@ -33,8 +33,8 @@ namespace ProyectoIntegrador.CentroDeAdopcion
 
         private void buttonAdoptar1_Click(object sender, EventArgs e)
         {
-            ProyectoIntegrador.Formularios.FrmSolicitudAdopcion formulario =
-                new ProyectoIntegrador.Formularios.FrmSolicitudAdopcion();
+            ProyectoIntegrador.Formularios.FormSolicitudAdopcion formulario =
+                new ProyectoIntegrador.Formularios.FormSolicitudAdopcion();
 
             formulario.ShowDialog();
         }
