@@ -70,6 +70,26 @@ namespace ProyectoIntegrador
             MostrarNuevaSolicitud(false);
         }
 
+
+        private void btnSolicitudesNuevas_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnHistorial_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAprobarSolicitud_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbFiltroEstado_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
         private void CentrarMenu()
         {
             int anchoTarjeta = 220;

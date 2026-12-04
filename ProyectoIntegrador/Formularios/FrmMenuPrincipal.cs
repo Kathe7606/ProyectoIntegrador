@@ -32,7 +32,9 @@ namespace ProyectoIntegrador.Formularios
 
         private void btnAlmacen_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("bienvenido al modulo de almacen");
+            almacen almacenForm = new almacen();
+            almacenForm.Show();
+            this.Hide();
         }
 
 
